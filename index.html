@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C4GAN — Murat Çağan Şahin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section id="intro" aria-label="Giriş">
+  <canvas id="rain2d" aria-hidden="true"></canvas>
+  <div id="sky" aria-hidden="true"><img id="skyimg" src="img/sokak.webp" alt="" decoding="async"></div>
+  <div id="umb" aria-hidden="true"></div>
+  <div id="splash" aria-hidden="true"></div>
+  <b id="bam" class="d" aria-hidden="true">Şap!</b>
+  <div class="hero">
+    <p class="kick">Murat Çağan Şahin · Bilgisayar Programcılığı öğrencisi</p>
+    <h1 id="ttl" class="d" aria-label="C4GAN"><span style="--i:0">C</span><span style="--i:1">4</span><span style="--i:2">G</span><span style="--i:3">A</span><span style="--i:4">N</span></h1>
+    <p class="sub">Basketbol sahasından robot yarışmalarına uzanan hikâyemi gezmek için şemsiye çatılı arabama bin.</p>
+    <div class="cta"><button id="go" class="btn">Arabaya bin</button><button id="toClassic" class="btn ghost">Klasik görünüm</button></div>
+  </div>
+  <button id="skip">Geç</button>
+</section>
+<script src="js/intro.js"></script>
+
+<div id="world" aria-hidden="true"></div>
+<header id="hud" hidden>
+  <div class="brand"><b class="d">C4GAN</b><span>Murat Çağan Şahin</span></div>
+  <nav id="nav" aria-label="Duraklar">
+    <button class="pill" data-go="atolye">Hakkımda</button>
+    <button class="pill" data-go="p0">Başarılar</button>
+    <button class="pill" data-go="yetenek">Yetenekler</button>
+    <button class="pill" data-go="iletisim">İletişim</button>
+  </nav>
+  <div class="tools">
+    <button id="snd" class="pill" aria-label="Sesi kapat" aria-pressed="true"></button>
+    <button id="cls" class="pill">Klasik görünüm</button>
+  </div>
+</header>
+<canvas id="mini" width="140" height="140" aria-label="Harita: bir durağa gitmek için tıkla" role="img" hidden></canvas>
+<p id="auto" hidden aria-live="polite"><span>Otomatik sürüş: <span id="autoTo"></span></span><button id="autoStop" class="pill">Durdur</button></p>
+<p id="hint" hidden><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> ya da <kbd>WASD</kbd> ile sür · <kbd>Boşluk</kbd> korna · <kbd>R</kbd> başa dön</p>
+<div id="pads" hidden>
+  <div><button class="pad" data-k="left" aria-label="Sola dön">◀</button><button class="pad" data-k="right" aria-label="Sağa dön">▶</button></div>
+  <div><button class="pad horn" id="hornBtn">Korna</button><button class="pad" data-k="down" aria-label="Geri / fren">▼</button><button class="pad" data-k="up" aria-label="Gaz">▲</button></div>
+</div>
+<p id="toast" class="d" aria-hidden="true"></p>
+<div id="flash"></div>
+<div id="fade"></div>
+
+<aside id="panel" aria-live="polite" hidden><button id="pclose" aria-label="Paneli kapat">×</button><div id="pbody"></div></aside>
+
+<div id="classic" hidden tabindex="-1">
+  <div class="cbar">
+    <b class="d">C4GAN</b>
+    <nav aria-label="Klasik görünüm"><a href="#c-work">Başarılar</a><a href="#c-about">Hakkımda</a><a href="#c-skill">Yetenekler</a><a href="#c-contact">İletişim</a></nav>
+    <button id="back3d" class="pill">3D dünyaya dön</button>
+  </div>
+  <section class="band chero">
+    <svg class="ring" viewBox="-130 -130 260 260" aria-hidden="true"><path d="M-110,10C-110,-62 -62,-110 0,-110C62,-110 110,-62 110,10Q88,-8 66,10Q44,-8 22,10Q0,-8 -22,10Q-44,-8 -66,10Q-88,-8 -110,10Z" fill="none" stroke="#0a0a0a" stroke-width="16" stroke-linejoin="round"/><path d="M0,10V96Q0,118 -20,118Q-38,118 -38,100" fill="none" stroke="#0a0a0a" stroke-width="16" stroke-linecap="round"/></svg>
+    <h1 class="d">C4GAN</h1>
+    <p>Murat Çağan Şahin. OSTİM Teknik Üniversitesi’nde Bilgisayar Programcılığı öğrencisi. Basketbol sahasından robot yarışmalarına, oradan dijital müziğe uzanan bir yol.</p>
+  </section>
+  <section class="band cwork" id="c-work">
+    <h2 class="d">Başarılar</h2>
+    <p class="lede">Bir karta dokun, hikâyesini aç.</p>
+    <div id="cards"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+  <section class="band cabout" id="c-about">
+    <h2 class="d">Hakkımda</h2>
+    <p class="bio" id="bio"></p>
+    <div class="cedu"><h3 class="d">Eğitim</h3><ul id="edu"></ul></div>
+    <h3 class="d">Yolculuk</h3>
+    <div class="tlw"><ol class="tl" id="tl" tabindex="0" aria-label="Zaman çizelgesi"></ol>
+      <div class="tlb"><button id="tlp" aria-label="Önceki">←</button><button id="tln" aria-label="Sonraki">→</button></div></div>
+  </section>
+  <section class="band cskill" id="c-skill">
+    <h2 class="d">Yetenekler</h2>
+    <ul class="bars" id="cbars"></ul>
+  </section>
+  <section class="band ccontact" id="c-contact">
+    <h2 class="d">Yağmur yağmadan yaz</h2>
+    <div class="cgrid">
+      <div>
+        <p class="big">260501042@ostimteknik.edu.tr</p>
+        <p>OSTİM Teknik Üniversitesi, Ankara</p>
+      </div>
+      <form id="cform">
+        <label>Adın<input name="ad" required autocomplete="name"></label>
+        <label>E-postan<input name="ep" type="email" required autocomplete="email"></label>
+        <label>Mesajın<textarea name="ms" required></textarea></label>
+        <button class="btn" type="submit">Gönder</button>
+        <p id="fres" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <footer class="cfoot">
+    <p>Web Tasarımı final projesi · Tasarım ve kod: Murat Çağan Şahin · 2026</p>
+    <p>Esin kaynakları: Bruno Simon, Spencer Gabor, Dion Pieters ve Karina Sirqueira portfolyoları. 3D: Three.js.</p>
+  </footer>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="js/models.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
