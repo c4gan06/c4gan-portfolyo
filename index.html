@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>C4GAN — Murat Çağan Şahin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20d='M6%2030C6%2015%2018%206%2032%206s26%209%2026%2024c-4-3-9-3-13%200-4-3-9-3-13%200-4-3-9-3-13%200-4-3-9-3-13%200z'%20fill='%23ffcf3f'%20stroke='%230d1b2a'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Cpath%20d='M32%2030v20a6%206%200%200%201-12%200'%20fill='none'%20stroke='%23ff4a2b'%20stroke-width='5'%20stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -27,6 +28,7 @@
 </section>
 <script src="js/intro.js"></script>
 
+<main id="icerik">
 <div id="world" aria-hidden="true"></div>
 <header id="hud" hidden>
   <div class="brand"><b class="d">C4GAN</b><span>Murat Çağan Şahin</span></div>
@@ -34,6 +36,7 @@
     <button class="pill" data-go="atolye">Hakkımda</button>
     <button class="pill" data-go="p0">Başarılar</button>
     <button class="pill" data-go="yetenek">Yetenekler</button>
+    <button class="pill" data-go="projeler">Projeler</button>
     <button class="pill" data-go="iletisim">İletişim</button>
   </nav>
   <div class="tools">
@@ -55,14 +58,14 @@
 <aside id="panel" aria-live="polite" hidden><button id="pclose" aria-label="Paneli kapat">×</button><div id="pbody"></div></aside>
 
 <div id="classic" hidden tabindex="-1">
-  <div class="cbar">
+  <header class="cbar">
     <b class="d">C4GAN</b>
-    <nav aria-label="Klasik görünüm"><a href="#c-work">Başarılar</a><a href="#c-about">Hakkımda</a><a href="#c-skill">Yetenekler</a><a href="#c-contact">İletişim</a></nav>
+    <nav aria-label="Klasik görünüm"><a href="#c-work">Başarılar</a><a href="#c-proj">Projeler</a><a href="#c-about">Hakkımda</a><a href="#c-skill">Yetenekler</a><a href="#c-contact">İletişim</a></nav>
     <button id="back3d" class="pill">3D dünyaya dön</button>
-  </div>
+  </header>
   <section class="band chero">
     <svg class="ring" viewBox="-130 -130 260 260" aria-hidden="true"><path d="M-110,10C-110,-62 -62,-110 0,-110C62,-110 110,-62 110,10Q88,-8 66,10Q44,-8 22,10Q0,-8 -22,10Q-44,-8 -66,10Q-88,-8 -110,10Z" fill="none" stroke="#0a0a0a" stroke-width="16" stroke-linejoin="round"/><path d="M0,10V96Q0,118 -20,118Q-38,118 -38,100" fill="none" stroke="#0a0a0a" stroke-width="16" stroke-linecap="round"/></svg>
-    <h1 class="d">C4GAN</h1>
+    <h2 class="d">C4GAN</h2>
     <p>Murat Çağan Şahin. OSTİM Teknik Üniversitesi’nde Bilgisayar Programcılığı öğrencisi. Basketbol sahasından robot yarışmalarına, oradan dijital müziğe uzanan bir yol.</p>
   </section>
   <section class="band cwork" id="c-work">
@@ -70,6 +73,11 @@
     <p class="lede">Bir karta dokun, hikâyesini aç.</p>
     <div id="cards"></div>
     <div class="rows" id="rows"></div>
+  </section>
+  <section class="band cproj" id="c-proj">
+    <h2 class="d">Projeler</h2>
+    <p class="lede">GitHub’da yayınladığım işlerim. Kodların hepsi açık.</p>
+    <div class="pgrid" id="pgrid"></div>
   </section>
   <section class="band cabout" id="c-about">
     <h2 class="d">Hakkımda</h2>
@@ -89,6 +97,7 @@
       <div>
         <p class="big">260501042@ostimteknik.edu.tr</p>
         <p>OSTİM Teknik Üniversitesi, Ankara</p>
+        <p class="soc"><a href="https://github.com/c4gan06" target="_blank" rel="noopener">GitHub: c4gan06</a><a href="https://www.instagram.com/c4gan06/" target="_blank" rel="noopener">Instagram: @c4gan06</a></p>
       </div>
       <form id="cform">
         <label>Adın<input name="ad" required autocomplete="name"></label>
@@ -104,6 +113,7 @@
     <p>Esin kaynakları: Bruno Simon, Spencer Gabor, Dion Pieters ve Karina Sirqueira portfolyoları. 3D: Three.js.</p>
   </footer>
 </div>
+</main>
 
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>

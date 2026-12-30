@@ -8,12 +8,17 @@ Murat Çağan Şahin'in Web Tasarımı dersi final projesi. Yağmurla açılan, 
 - **3D şehir:** Yağmurlu bir gece şehrinde arabayla dolaşılıyor. Halkalara girince bilgi paneli açılıyor:
   - **Atölye:** Hakkımda, eğitim ve zaman çizelgesi
   - **Şemsiye Bulvarı:** Başarılar. Basketbol, Robotex bölge/Türkiye/dünya dereceleri ve dijital müzik dünya birinciliği.
+  - **Projeler ekranı:** GitHub'daki projelerim: Geri Takip Etmeyenler, AR Tabanca, PC Lab 3D.
   - **Ölçüm direkleri:** Yetenekler
   - **Telefon kulübesi:** İletişim
 - **Otomatik sürüş:** Üstteki sekmelere ya da haritaya tıklayınca araba, sağ şeridi takip ederek oraya kendisi gidiyor.
 - **Blender modelleri:** Atölye binası, sokak lambası ve dört farklı ev Blender'da modellendi, gece ışığı Cycles ile dokulara pişirildi.
 - **Klasik görünüm:** 3D olmadan, kaydırmalı ve dev tipografili normal bir portfolyo sayfası.
 - **Telefonda:** Dokunmatik sürüş tuşları var.
+
+## Canlı site
+
+https://c4gan06.github.io/c4gan-portfolyo/ (bağlantılar `yayin_linki.txt` dosyasında da var)
 
 ## Nasıl açılır
 
@@ -38,6 +43,7 @@ js/main.js          3D dünya, araba, otomatik sürüş, paneller, klasik görü
 js/models.js        Blender modelleri (.glb, koda gömülü)
 img/sokak.webp      giriş ekranındaki evlerin render'ı
 lib/                Three.js r128 ve GLTFLoader (MIT lisansı)
+yayin_linki.txt     canlı site ve depo bağlantıları
 blender/            .blend dosyaları, .glb modeller, pişmiş dokular, render'lar ve modelleri kuran scriptler
 ```
 
@@ -49,4 +55,4 @@ blender/            .blend dosyaları, .glb modeller, pişmiş dokular, render'l
 
 Esin kaynakları: Bruno Simon, Spencer Gabor, Dion Pieters ve Karina Sirqueira'nın portfolyo siteleri.
 
-İletişim: 260501042@ostimteknik.edu.tr
+İletişim: 260501042@ostimteknik.edu.tr · GitHub [c4gan06](https://github.com/c4gan06) · Instagram [@c4gan06](https://www.instagram.com/c4gan06/)

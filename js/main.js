@@ -22,7 +22,21 @@ const P = [
     metin: 'Robotex dünya yarışmasıyla aynı dönemde dijital müzik geliştirme yarışmasına da katıldık ve bu yarışmada dünya birincisi olduk.',
     ozellik: [['Alan', 'Dijital müzik'], ['Derece', 'Dünya 1.si'], ['Yıl', '2025']], etiket: ['Dijital müzik', 'Takım çalışması'] }
 ];
-const SK = [['Ürün tasarımı', 92], ['Kumaş ve malzeme', 88], ['3D modelleme', 85]];
+const SK = [['Robotik', 80], ['Dijital müzik', 60], ['Spor', 99], ['Web sitesi tasarımı', 100]];
+const PR = [
+  { ad: 'Geri Takip Etmeyenler', renk: '#ff4a2b', repo: 'https://github.com/c4gan06/geri-takip-etmeyenler', canli: 'https://c4gan06.github.io/geri-takip-etmeyenler/',
+    ozet: 'Instagram’da seni geri takip etmeyen hesapları bulan web sitesi.',
+    metin: 'Instagram’dan indirdiğin veri dosyasını (ZIP ya da JSON) tarayıcıda okuyup takip ettiklerinle takipçilerini karşılaştırıyor. Şifre istemiyor, dosya hiçbir sunucuya gitmiyor. Üç sekme, arama, sıralama, işaretleme ve listeyi kopyalama var.',
+    etiket: ['HTML', 'CSS', 'JavaScript', 'JSZip'] },
+  { ad: 'AR Tabanca', renk: '#ffcf3f', repo: 'https://github.com/c4gan06/ar-tabanca',
+    ozet: 'Telefon kamerasıyla rakibe nişan alınan online AR oyunu.',
+    metin: 'Kamera görüntüsünde MediaPipe ile rakibin vücut noktalarını buluyor. Kafaya 60, gövdeye 20, bacağa 15 hasar, şarjörde 8 mermi. Oda kodu ile Firebase üzerinden iki kişi karşılaşıyor, bitince rövanş istenebiliyor. Tek kişilik test modu da var.',
+    etiket: ['JavaScript', 'MediaPipe', 'Firebase'] },
+  { ad: 'PC Lab 3D', renk: '#7fd1ff', repo: 'https://github.com/c4gan06/pc-lab-3d',
+    ozet: 'Parçaları 3D gösterip kendi bilgisayarını kurduran site.',
+    metin: 'Masaüstü ya da laptop seçip parçaları listeden veya 3D görselden seçiyorsun. Site parçaların uyumlu olup olmadığını kontrol ediyor; darboğazı, güç ihtiyacını, ısınmayı ve oyunlarda tahmini FPS’yi gösteriyor.',
+    etiket: ['Three.js', 'JavaScript', 'CSS'] }
+];
 const BIO = 'Ben Murat Çağan Şahin. OSTİM Teknik Üniversitesi’nde Bilgisayar Programcılığı okuyorum. Dokuz yıl basketbol oynadım, bunun üç yılı profesyonel ligdeydi. Lisede Robotex takımıyla bölge, Türkiye ve dünya derecelerine uzandık; dijital müzik geliştirme yarışmasında da dünya birincisi olduk.';
 const EDU = [
   ['OSTİM Teknik Üniversitesi', 'Bilgisayar Programcılığı', 'Şu anda okuyorum'],
@@ -47,6 +61,7 @@ $('#bio').textContent = BIO;
 $('#edu').innerHTML = EDU.map(([o, b, d]) => `<li><b>${o}</b><span>${b} · ${d}</span></li>`).join('');
 $('#tl').innerHTML = TL.map(([y, t, d]) => `<li><b class="d">${y}</b><h3>${t}</h3><p>${d}</p></li>`).join('');
 $('#cbars').innerHTML = barsHTML();
+$('#pgrid').innerHTML = PR.map(p => `<article class="pcard" style="--c:${p.renk}"><h3 class="d">${p.ad}</h3><p><strong>${p.ozet}</strong></p><p>${p.metin}</p>${tags(p)}<div class="plinks">${p.canli ? `<a href="${p.canli}" target="_blank" rel="noopener">Canlı site</a>` : ''}<a class="alt" href="${p.repo}" target="_blank" rel="noopener">Kodu gör</a></div></article>`).join('');
 $('#tlp').onclick = () => $('#tl').scrollBy({ left: -320, behavior: reduce ? 'auto' : 'smooth' });
 $('#tln').onclick = () => $('#tl').scrollBy({ left: 320, behavior: reduce ? 'auto' : 'smooth' });
 $('#cards').addEventListener('click', e => {
@@ -86,13 +101,16 @@ function pProj(i) {
   return `<p class="kick">Başarı · ${p.yil}</p><div class="pumb" style="--bg:${p.zemin}">${umb(p.renk[0], p.renk[1])}</div><h2 class="d">${p.ad}</h2><p class="lead">${p.ozet}</p><p>${p.metin}</p>${spec(p)}${tags(p)}<div class="pnav"><button class="pill" data-go="p${(i + 4) % 5}">← ${a.kisa}</button><button class="pill" data-go="p${(i + 1) % 5}">${b.kisa} →</button></div>`;
 }
 function pSkill() { return `<p class="kick">Ölçüm direkleri · Yetenekler</p><h2 class="d">Neler yaparım</h2><ul class="bars">${barsHTML()}</ul>`; }
+function pProjects() {
+  return `<p class="kick">Ekran · Projeler</p><h2 class="d">GitHub’daki işlerim</h2>${PR.map(p => `<div class="ppj"><h3 class="d">${p.ad}</h3><p class="lead">${p.ozet}</p><p>${p.metin}</p>${tags(p)}<div class="plinks">${p.canli ? `<a href="${p.canli}" target="_blank" rel="noopener">Canlı site</a>` : ''}<a class="alt" href="${p.repo}" target="_blank" rel="noopener">Kodu gör</a></div></div>`).join('')}<button class="pill" data-classic="c-proj">Klasik görünümde aç</button>`;
+}
 function pContact() {
-  return `<p class="kick">Telefon kulübesi · İletişim</p><h2 class="d">Yağmur yağmadan yaz</h2><p>Birlikte bir proje yapmak, takım kurmak ya da sadece tanışmak istersen yaz.</p><p class="big">260501042@ostimteknik.edu.tr</p><p>OSTİM Teknik Üniversitesi, Ankara</p><button class="btn" data-classic="c-contact">Mesaj formunu aç</button>`;
+  return `<p class="kick">Telefon kulübesi · İletişim</p><h2 class="d">Yağmur yağmadan yaz</h2><p>Birlikte bir proje yapmak, takım kurmak ya da sadece tanışmak istersen yaz.</p><p class="big">260501042@ostimteknik.edu.tr</p><p>OSTİM Teknik Üniversitesi, Ankara</p><p class="soc"><a href="https://github.com/c4gan06" target="_blank" rel="noopener">GitHub: c4gan06</a><a href="https://www.instagram.com/c4gan06/" target="_blank" rel="noopener">Instagram: @c4gan06</a></p><button class="btn" data-classic="c-contact">Mesaj formunu aç</button>`;
 }
 let panelId = null;
 function openPanel(st) {
   panelId = st.id;
-  $('#pbody').innerHTML = st.kind === 'about' ? pAbout() : st.kind === 'proj' ? pProj(st.idx) : st.kind === 'skill' ? pSkill() : pContact();
+  $('#pbody').innerHTML = st.kind === 'about' ? pAbout() : st.kind === 'proj' ? pProj(st.idx) : st.kind === 'skill' ? pSkill() : st.kind === 'projects' ? pProjects() : pContact();
   panel.hidden = false; panel.scrollTop = 0;
   requestAnimationFrame(() => { panel.classList.add('on'); hint.style.visibility = 'hidden'; if (coarse) pads.hidden = true; });
   $$('#nav button').forEach(b => b.setAttribute('aria-current', String(b.dataset.go === st.id || (st.kind === 'proj' && b.dataset.go === 'p0'))));
@@ -371,6 +389,25 @@ function build() {
   label('Yetenekler', 'Ölçüm direkleri', '#ffcf3f', 2.4).position.set(-30, 13.8, -8);
   regStation({ id: 'yetenek', kind: 'skill', x: -30, z: 0, r: 4, col: 0xffcf3f, tp: [-28.2, 0, -Math.PI / 2] });
 
+  // PROJELER ekranı (batı yolunun güneyinde, yüzü kameraya dönük)
+  const scr = document.createElement('canvas'); scr.width = 1024; scr.height = 576;
+  { const g = scr.getContext('2d');
+    g.fillStyle = '#0b1622'; g.fillRect(0, 0, 1024, 576);
+    g.fillStyle = '#ffcf3f'; g.font = '120px Anton, Impact, sans-serif'; g.textBaseline = 'top'; g.fillText('PROJELER', 56, 40);
+    PR.forEach((p, i) => {
+      const y = 210 + i * 118;
+      g.fillStyle = p.renk; g.fillRect(56, y + 8, 16, 76);
+      g.fillStyle = '#f3efe6'; g.font = '64px Anton, Impact, sans-serif'; g.fillText(p.ad.toLocaleUpperCase('tr'), 96, y);
+      g.fillStyle = '#a9bccf'; g.font = '600 30px Archivo, sans-serif'; g.fillText(p.etiket.join(' · '), 98, y + 72);
+    }); }
+  const scrTex = new THREE.CanvasTexture(scr); scrTex.anisotropy = 4;
+  add(new THREE.BoxGeometry(6.8, 4, .25), M(0x22303f, { roughness: .5 }), -19, 3.6, 8.2);
+  add(new THREE.PlaneGeometry(6.4, 3.6), new THREE.MeshBasicMaterial({ map: scrTex }), -19, 3.6, 8.34);
+  for (const sx of [-2.9, 2.9]) { add(new THREE.CylinderGeometry(.12, .14, 1.8, 8), poleM, -19 + sx, .9, 8.3); OB.push({ x: -19 + sx, z: 8.3, r: .3 }); }
+  glow(-19, 3.6, 8.6, 9, 6, .16);
+  label('Projeler', 'GitHub’daki işlerim', '#7fd1ff', 2.2).position.set(-19, 7.2, 8.3);
+  regStation({ id: 'projeler', kind: 'projects', x: -19, z: 0, r: 3.6, col: 0x7fd1ff, tp: [-19, 0, -Math.PI / 2] });
+
   // İLETİŞİM kulübesi
   add(new THREE.BoxGeometry(2.4, 4.4, 2.4), M(0xff4a2b, { roughness: .5 }), -6, 2.2, 22);
   const glassM = new THREE.MeshBasicMaterial({ color: 0x9fd3ff, transparent: true, opacity: .55 });
@@ -565,7 +602,7 @@ function respawn() { stopAuto(); S.x = 0; S.z = 9; S.h = Math.PI; S.v = 0; snapC
 // Araba sağ şeritte gider (yolun ortasından 1,6 birim sağda). Rota: önce en yakın yola çık,
 // gerekirse meydandan dön, sonra durağın halkasına gir. Rota yola çıkmadan önce engellere
 // (lamba, şemsiye direği, bina...) karşı kontrol edilir; araba bu yolu yavaşça, çarpmadan izler.
-const NAMES = { atolye: 'Atölye', yetenek: 'Yetenekler', iletisim: 'İletişim' };
+const NAMES = { atolye: 'Atölye', yetenek: 'Yetenekler', iletisim: 'İletişim', projeler: 'Projeler' };
 const LANE = 1.6, CAR_R = 1.2;
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -597,7 +634,7 @@ function detour(a, b) {
 }
 function lanePlan(st, ax, pos) {
   // ax: arabanın çıktığı yol ('ns', 'ew' ya da meydan 'c'), pos: o yoldaki konumu
-  const tAx = (st.kind === 'proj' || st.id === 'yetenek') ? 'ew' : 'ns';
+  const tAx = (st.kind === 'proj' || st.id === 'yetenek' || st.id === 'projeler') ? 'ew' : 'ns';
   const tPos = tAx === 'ew' ? st.x : st.z;
   const legs = [];
   if (ax === 'c') legs.push({ ax: tAx, from: tAx === 'ew' ? S.x : S.z });
