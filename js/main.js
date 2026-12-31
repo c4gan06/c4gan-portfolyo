@@ -32,7 +32,7 @@ const PR = [
     ozet: 'Telefon kamerasıyla rakibe nişan alınan online AR oyunu.',
     metin: 'Kamera görüntüsünde MediaPipe ile rakibin vücut noktalarını buluyor. Kafaya 60, gövdeye 20, bacağa 15 hasar, şarjörde 8 mermi. Oda kodu ile Firebase üzerinden iki kişi karşılaşıyor, bitince rövanş istenebiliyor. Tek kişilik test modu da var.',
     etiket: ['JavaScript', 'MediaPipe', 'Firebase'] },
-  { ad: 'PC Lab 3D', renk: '#7fd1ff', repo: 'https://github.com/c4gan06/pc-lab-3d',
+  { ad: 'PC Lab 3D', renk: '#7fd1ff', repo: 'https://github.com/c4gan06/pc-lab-3d', canli: 'https://c4gan06.github.io/pc-lab-3d/',
     ozet: 'Parçaları 3D gösterip kendi bilgisayarını kurduran site.',
     metin: 'Masaüstü ya da laptop seçip parçaları listeden veya 3D görselden seçiyorsun. Site parçaların uyumlu olup olmadığını kontrol ediyor; darboğazı, güç ihtiyacını, ısınmayı ve oyunlarda tahmini FPS’yi gösteriyor.',
     etiket: ['Three.js', 'JavaScript', 'CSS'] }
