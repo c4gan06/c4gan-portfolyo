@@ -75,8 +75,11 @@ $('#cards').addEventListener('click', e => {
 $$('.cbar nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.getAttribute('href')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
 $('#cform').addEventListener('submit', e => {
   e.preventDefault();
-  const ad = e.target.ad.value.trim();
-  $('#fres').textContent = `Teşekkürler ${ad}! Bu bir ödev sitesi olduğu için form bir sunucuya bağlı değil, mesajın gönderilmedi. Gerçek sitede buraya bir e-posta servisi bağlanır.`;
+  const f = e.target, ad = f.ad.value.trim(), ep = f.ep.value.trim(), ms = f.ms.value.trim();
+  const konu = encodeURIComponent('C4GAN sitesinden mesaj: ' + ad);
+  const govde = encodeURIComponent(ms + '\n\n' + ad + ' (' + ep + ')');
+  location.href = 'mailto:260501042@ostimteknik.edu.tr?subject=' + konu + '&body=' + govde;
+  $('#fres').textContent = `Teşekkürler ${ad}! E-posta uygulaman mesaj hazır şekilde açılıyor, oradan Gönder'e basman yeterli.`;
 });
 
 const intro = $('#intro'), classic = $('#classic'), hud = $('#hud'), mini = $('#mini'), hint = $('#hint'), pads = $('#pads'), panel = $('#panel'), fade = $('#fade');

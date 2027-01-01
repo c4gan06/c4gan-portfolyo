@@ -42,6 +42,7 @@ js/intro.js         yağmurlu giriş animasyonu
 js/main.js          3D dünya, araba, otomatik sürüş, paneller, klasik görünüm
 js/models.js        Blender modelleri (.glb, koda gömülü)
 img/sokak.webp      giriş ekranındaki evlerin render'ı
+fonts/              Anton ve Archivo yazı tipleri (internetsiz de çalışsın diye)
 lib/                Three.js r128 ve GLTFLoader (MIT lisansı)
 yayin_linki.txt     canlı site ve depo bağlantıları
 blender/            .blend dosyaları, .glb modeller, pişmiş dokular, render'lar ve modelleri kuran scriptler
@@ -51,6 +52,7 @@ blender/            .blend dosyaları, .glb modeller, pişmiş dokular, render'l
 
 - HTML, CSS, JavaScript
 - [Three.js](https://threejs.org/) r128, MIT lisanslı (`lib/three-LICENSE.txt`)
+- Anton ve Archivo yazı tipleri, SIL Open Font License 1.1 (`fonts/` içindeki lisans dosyaları)
 - Blender, Cycles ile ışık pişirme (bake)
 
 Esin kaynakları: Bruno Simon, Spencer Gabor, Dion Pieters ve Karina Sirqueira'nın portfolyo siteleri.
