@@ -35,7 +35,11 @@ const PR = [
   { ad: 'PC Lab 3D', renk: '#7fd1ff', repo: 'https://github.com/c4gan06/pc-lab-3d', canli: 'https://c4gan06.github.io/pc-lab-3d/',
     ozet: 'Parçaları 3D gösterip kendi bilgisayarını kurduran site.',
     metin: 'Masaüstü ya da laptop seçip parçaları listeden veya 3D görselden seçiyorsun. Site parçaların uyumlu olup olmadığını kontrol ediyor; darboğazı, güç ihtiyacını, ısınmayı ve oyunlarda tahmini FPS’yi gösteriyor.',
-    etiket: ['Three.js', 'JavaScript', 'CSS'] }
+    etiket: ['Three.js', 'JavaScript', 'CSS'] },
+  { ad: 'Şıkırtı Berber', renk: '#2aa3a8', repo: 'https://github.com/c4gan06/sikirti-berber', canli: 'https://c4gan06.github.io/sikirti-berber/',
+    ozet: 'Hayali bir berber dükkânı için örnek esnaf sitesi.',
+    metin: 'Fiyat listesinde hizmetlere dokununca toplam tutar çıkıyor, WhatsApp mesajı da seçilenlere göre kendiliğinden yazılıyor. Çalışma saatleri ve dükkânın o an açık mı kapalı mı olduğu görünüyor, adres tek tuşla kopyalanıyor. Çizimler elle yapılmış SVG.',
+    etiket: ['HTML', 'CSS', 'JavaScript', 'SVG'] }
 ];
 const BIO = 'Ben Murat Çağan Şahin. OSTİM Teknik Üniversitesi’nde Bilgisayar Programcılığı okuyorum. Dokuz yıl basketbol oynadım, bunun üç yılı profesyonel ligdeydi. Lisede Robotex takımıyla bölge, Türkiye ve dünya derecelerine uzandık; dijital müzik geliştirme yarışmasında da dünya birincisi olduk.';
 const EDU = [
@@ -395,10 +399,10 @@ function build() {
     g.fillStyle = '#0b1622'; g.fillRect(0, 0, 1024, 576);
     g.fillStyle = '#ffcf3f'; g.font = '120px Anton, Impact, sans-serif'; g.textBaseline = 'top'; g.fillText('PROJELER', 56, 40);
     PR.forEach((p, i) => {
-      const y = 210 + i * 118;
-      g.fillStyle = p.renk; g.fillRect(56, y + 8, 16, 76);
-      g.fillStyle = '#f3efe6'; g.font = '64px Anton, Impact, sans-serif'; g.fillText(p.ad.toLocaleUpperCase('tr'), 96, y);
-      g.fillStyle = '#a9bccf'; g.font = '600 30px Archivo, sans-serif'; g.fillText(p.etiket.join(' · '), 98, y + 72);
+      const y = 186 + i * 96;
+      g.fillStyle = p.renk; g.fillRect(56, y + 6, 14, 70);
+      g.fillStyle = '#f3efe6'; g.font = '52px Anton, Impact, sans-serif'; g.fillText(p.ad.toLocaleUpperCase('tr'), 92, y);
+      g.fillStyle = '#a9bccf'; g.font = '600 26px Archivo, sans-serif'; g.fillText(p.etiket.join(' · '), 94, y + 58);
     }); }
   const scrTex = new THREE.CanvasTexture(scr); scrTex.anisotropy = 4;
   add(new THREE.BoxGeometry(6.8, 4, .25), M(0x22303f, { roughness: .5 }), -19, 3.6, 8.2);

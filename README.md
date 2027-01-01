@@ -8,7 +8,7 @@ Murat Çağan Şahin'in Web Tasarımı dersi final projesi. Yağmurla açılan, 
 - **3D şehir:** Yağmurlu bir gece şehrinde arabayla dolaşılıyor. Halkalara girince bilgi paneli açılıyor:
   - **Atölye:** Hakkımda, eğitim ve zaman çizelgesi
   - **Şemsiye Bulvarı:** Başarılar. Basketbol, Robotex bölge/Türkiye/dünya dereceleri ve dijital müzik dünya birinciliği.
-  - **Projeler ekranı:** GitHub'daki projelerim: Geri Takip Etmeyenler, AR Tabanca, PC Lab 3D.
+  - **Projeler ekranı:** GitHub'daki projelerim: Geri Takip Etmeyenler, AR Tabanca, PC Lab 3D, Şıkırtı Berber.
   - **Ölçüm direkleri:** Yetenekler
   - **Telefon kulübesi:** İletişim
 - **Otomatik sürüş:** Üstteki sekmelere ya da haritaya tıklayınca araba, sağ şeridi takip ederek oraya kendisi gidiyor.
