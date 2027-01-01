@@ -454,15 +454,42 @@ function glow(x, y, z, sx, sy, op) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
   s.position.set(x, y, z); s.scale.set(sx, sy, 1); scene.add(s); return s;
 }
+function litWindows() {
+  // Atölyenin camları: içeride yanan sıcak bir ışık. Cam düzlemleri duvara paralel durur, kameraya dönmez,
+  // böylece duvarın içine girip kesilmez.
+  const c = document.createElement('canvas'); c.width = 256; c.height = 212; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(128, 96, 10, 128, 110, 170);
+  gr.addColorStop(0, '#fff1c4'); gr.addColorStop(.45, '#ffc466'); gr.addColorStop(1, '#c9722a');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 212);
+  g.fillStyle = 'rgba(120,60,20,.28)'; g.fillRect(0, 168, 256, 44);            // alttaki tezgâh gölgesi
+  g.fillStyle = '#2f4a45'; g.fillRect(122, 0, 12, 212); g.fillRect(0, 76, 256, 10); // kayıtlar (artı şeklinde)
+  const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4;
+  const paneM = new THREE.MeshBasicMaterial({ map: tex });
+  const hc = document.createElement('canvas'); hc.width = hc.height = 128; const h = hc.getContext('2d');
+  const hg = h.createRadialGradient(64, 64, 0, 64, 64, 64);
+  hg.addColorStop(0, 'rgba(255,200,120,.9)'); hg.addColorStop(.5, 'rgba(255,170,80,.3)'); hg.addColorStop(1, 'rgba(255,150,60,0)');
+  h.fillStyle = hg; h.fillRect(0, 0, 128, 128);
+  const haloM = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(hc), transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false });
+  for (const x of [-3.2, 3.2]) {
+    add(new THREE.PlaneGeometry(2.25, 1.85), paneM, x, 3.4, -25.72);
+    add(new THREE.PlaneGeometry(4.2, 3.4), haloM, x, 3.4, -25.66);
+  }
+  for (const sx of [-1, 1]) {
+    const p = add(new THREE.PlaneGeometry(1.85, 1.65), paneM, sx * 5.79, 3.4, -30.6); p.rotation.y = sx * Math.PI / 2;
+    const q = add(new THREE.PlaneGeometry(3.4, 3), haloM, sx * 5.85, 3.4, -30.6); q.rotation.y = sx * Math.PI / 2;
+  }
+}
 function loadModels() {
   if (!THREE.GLTFLoader || !window.C4_MODELS) return;
   const L = new THREE.GLTFLoader();
   try {
     L.parse(b64buf(C4_MODELS.atolye), '', gl => {
       const m = prep(gl.scene); m.position.set(0, 0, -30); scene.add(m);
+      // Blender'da binanın merkez noktası 3 birim yukarıda; gövdeyi yere oturt (lamba zaten yerinde)
+      const body = m.getObjectByName('Atolye001') || m.getObjectByName('Atolye'); if (body) body.position.y += 3;
       atolyeProc.visible = false;
-      roofU.position.set(-3.4, 7.85, -30);
-      glow(-3.2, 3.2, -25.2, 3.2, 2.4, .4); glow(3.2, 3.2, -25.2, 3.2, 2.4, .4);
+      roofU.position.set(-3.4, 7.7, -30);
+      litWindows();
     }, e => console.warn('atolye modeli', e));
     if (C4_MODELS.evler) L.parse(b64buf(C4_MODELS.evler), '', gl => {
       // şehrin çevresi: Blender'daki dört evden, yüzleri meydana dönük bir halka
