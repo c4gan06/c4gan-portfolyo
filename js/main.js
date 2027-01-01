@@ -175,7 +175,7 @@ function label(t1, t2, col, hgt) {
 function decal(w, h, cw, ch, draw, x, z, op) {
   const c = document.createElement('canvas'); c.width = cw; c.height = ch; draw(c.getContext('2d'), cw, ch);
   const tex = new THREE.CanvasTexture(c); tex.anisotropy = 8;
-  const m = flat(add(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: op || .9, depthWrite: false }), x, .025, z));
+  const m = flat(add(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: op || .9, depthWrite: false }), x, .12, z));
   return m;
 }
 function striped(geo, c1, c2, segs) {
@@ -195,8 +195,8 @@ function canopy(c1, c2, r, h, segs) {
     new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .45, flatShading: true, emissive: 0x101010 }));
 }
 function ring(x, z, r, col) {
-  const m = flat(add(new THREE.RingGeometry(r - .3, r, 56), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }), x, .04, z));
-  const g = flat(add(new THREE.CircleGeometry(r - .3, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .05, blending: THREE.AdditiveBlending, depthWrite: false }), x, .035, z));
+  const m = flat(add(new THREE.RingGeometry(r - .3, r, 56), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }), x, .16, z));
+  const g = flat(add(new THREE.CircleGeometry(r - .3, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .05, blending: THREE.AdditiveBlending, depthWrite: false }), x, .155, z));
   return { m, g };
 }
 
@@ -205,7 +205,7 @@ function build() {
   const NIGHT = 0x0d1b2a;
   scene.background = new THREE.Color(NIGHT);
   scene.fog = new THREE.FogExp2(NIGHT, .017);
-  cam = new THREE.PerspectiveCamera(40, 1, .1, 300);
+  cam = new THREE.PerspectiveCamera(40, 1, 2, 320);
   R.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.3 : 1.75));
   $('#world').appendChild(R.domElement);
   hemi = new THREE.HemisphereLight(0x5a7fb5, 0x0a1420, .8); scene.add(hemi);
@@ -251,12 +251,12 @@ function build() {
     g.fillStyle = '#4a5d73'; g.beginPath(); g.arc(c, c, 42, 0, 7); g.fill();
     speckle(g, w, w, 6000, ['rgba(255,255,255,.05)', 'rgba(0,0,0,.12)']);
   });
-  flat(add(new THREE.CircleGeometry(13, 72), M(0xffffff, { map: plazaTex, roughness: .3, metalness: .1 }), 0, .012, 0));
+  flat(add(new THREE.CircleGeometry(13, 72), M(0xffffff, { map: plazaTex, roughness: .3, metalness: .1 }), 0, .09, 0));
   // yollar
   const roadNS = M(0xffffff, { map: ctex(512, 512, asphalt, 1, 66 / 7), roughness: .26, metalness: .15 });
   const roadEW = M(0xffffff, { map: ctex(512, 512, asphalt, 98 / 7, 1), roughness: .26, metalness: .15 });
-  flat(add(new THREE.PlaneGeometry(7, 66), roadNS, 0, .01, 0));
-  flat(add(new THREE.PlaneGeometry(98, 7), roadEW, 8, .011, 0));
+  flat(add(new THREE.PlaneGeometry(7, 66), roadNS, 0, .03, 0));
+  flat(add(new THREE.PlaneGeometry(98, 7), roadEW, 8, .045, 0));
   // kaldırımlar ve bordür taşları (meydanın dışında, yolun iki yanında)
   const slabM = (len, along) => M(0xffffff, { map: ctex(256, 256, slabs, along === 'z' ? 1 : len / 2.4, along === 'z' ? len / 2.4 : 1), roughness: .4, metalness: .05 });
   const curbM = M(0x6f7f91, { roughness: .45 });
@@ -264,10 +264,10 @@ function build() {
     const len = b - a, mid = (a + b) / 2;
     for (const s of [-1, 1]) {
       if (along === 'z') {
-        flat(add(new THREE.PlaneGeometry(2.4, len), slabM(len, 'z'), s * 4.7, .02, mid));
+        flat(add(new THREE.PlaneGeometry(2.4, len), slabM(len, 'z'), s * 4.7, .04, mid));
         add(new THREE.BoxGeometry(.25, .12, len), curbM, s * 3.55, .06, mid);
       } else {
-        flat(add(new THREE.PlaneGeometry(len, 2.4), slabM(len, 'x'), mid, .02, s * 4.7));
+        flat(add(new THREE.PlaneGeometry(len, 2.4), slabM(len, 'x'), mid, .04, s * 4.7));
         add(new THREE.BoxGeometry(len, .12, .25), curbM, mid, .06, s * 3.55);
       }
     }
@@ -279,18 +279,18 @@ function build() {
   const XW = [17, -17];                 // yaya geçitlerinin yeri (her iki yolda da merkezden 17 birim)
   const nearX = v => XW.some(c => Math.abs(v - c) < 2.4);
   for (const s of [-1, 1]) {
-    flat(add(new THREE.PlaneGeometry(.12, 20.4), lineM, s * 3.2, .021, 23));
-    flat(add(new THREE.PlaneGeometry(.12, 11.8), lineM, s * 3.2, .021, -18.9));
-    flat(add(new THREE.PlaneGeometry(43.8, .12), lineM, 34.9, .021, s * 3.2));
-    flat(add(new THREE.PlaneGeometry(27.8, .12), lineM, -27, .021, s * 3.2));
+    flat(add(new THREE.PlaneGeometry(.12, 20.4), lineM, s * 3.2, .07, 23));
+    flat(add(new THREE.PlaneGeometry(.12, 11.8), lineM, s * 3.2, .07, -18.9));
+    flat(add(new THREE.PlaneGeometry(43.8, .12), lineM, 34.9, .07, s * 3.2));
+    flat(add(new THREE.PlaneGeometry(27.8, .12), lineM, -27, .07, s * 3.2));
   }
-  for (let z = -31; z <= 31; z += 4) if (Math.abs(z) > 14 && !nearX(z)) flat(add(dg, dash, 0, .022, z));
-  for (let x = -39; x <= 56; x += 4) if (Math.abs(x) > 14 && !nearX(x)) flat(add(dgx, dash, x, .022, 0));
+  for (let z = -31; z <= 31; z += 4) if (Math.abs(z) > 14 && !nearX(z)) flat(add(dg, dash, 0, .07, z));
+  for (let x = -39; x <= 56; x += 4) if (Math.abs(x) > 14 && !nearX(x)) flat(add(dgx, dash, x, .07, 0));
   const zebM = new THREE.MeshBasicMaterial({ color: 0xe8edf2, transparent: true, opacity: .72 });
   const zg = new THREE.PlaneGeometry(.55, 2.6), zgx = new THREE.PlaneGeometry(2.6, .55);
   for (const c of XW) for (let i = 0; i < 6; i++) {
     const o = -2.75 + i * 1.1;
-    flat(add(zg, zebM, o, .023, c)); flat(add(zgx, zebM, c, .023, o));
+    flat(add(zg, zebM, o, .07, c)); flat(add(zgx, zebM, c, .07, o));
   }
   const holeTex = ctex(128, 128, (g, w) => {
     g.fillStyle = '#10161d'; g.beginPath(); g.arc(64, 64, 63, 0, 7); g.fill();
@@ -298,11 +298,11 @@ function build() {
     g.lineWidth = 3; for (let k = -40; k <= 40; k += 12) { g.beginPath(); g.moveTo(64 + k, 14); g.lineTo(64 + k, 114); g.moveTo(14, 64 + k); g.lineTo(114, 64 + k); g.stroke(); }
   });
   const holeM = new THREE.MeshStandardMaterial({ map: holeTex, transparent: true, roughness: .35, metalness: .6, depthWrite: false });
-  [[1.6, 24], [-1.5, -20], [24, -1.4], [44, 1.6], [-24, 1.5]].forEach(([x, z]) => flat(add(new THREE.CircleGeometry(.55, 24), holeM, x, .024, z)));
+  [[1.6, 24], [-1.5, -20], [24, -1.4], [44, 1.6], [-24, 1.5]].forEach(([x, z]) => flat(add(new THREE.CircleGeometry(.55, 24), holeM, x, .075, z)));
   const pud = M(0x1b3350, { roughness: .06, metalness: 0 });
   for (let i = 0; i < 18; i++) {
     const a = Math.random() * 6.283, r = 6 + Math.random() * 46;
-    const m = flat(add(new THREE.CircleGeometry(.6 + Math.random() * 1.1, 24), pud, Math.cos(a) * r, .018, Math.sin(a) * r));
+    const m = flat(add(new THREE.CircleGeometry(.6 + Math.random() * 1.1, 24), pud, Math.cos(a) * r, .02, Math.sin(a) * r));
     m.scale.x = 1 + Math.random() * .9;
   }
   // meydandaki boya yazılar
@@ -343,7 +343,7 @@ function build() {
     add(new THREE.CylinderGeometry(.12, .16, 5.4, 8), poleM, x, 2.7, z, proc);
     add(new THREE.SphereGeometry(.32, 14, 10), bulbM, x, 5.5, z, proc);
     add(new THREE.ConeGeometry(2.6, 5.2, 24, 1, true), coneM, x, 2.75, z);
-    flat(add(new THREE.CircleGeometry(3, 28), poolM, x, .03, z));
+    flat(add(new THREE.CircleGeometry(3, 28), poolM, x, .15, z));
     const L = new THREE.PointLight(0xffc04d, 1.3, 17, 2); L.position.set(x, 5.2, z); scene.add(L);
     OB.push({ x, z, r: .35 });
   });
@@ -375,7 +375,7 @@ function build() {
     const can = canopy(new THREE.Color(p.renk[0]).getHex(), new THREE.Color(p.renk[1]).getHex(), 4, 1.8, 10);
     can.position.y = 6.3; g.add(can);
     add(new THREE.SphereGeometry(.18, 10, 8), poleM, 0, 7.3, 0, g);
-    flat(add(new THREE.CircleGeometry(4.2, 36), new THREE.MeshBasicMaterial({ color: new THREE.Color(p.renk[0]), transparent: true, opacity: .14, blending: THREE.AdditiveBlending, depthWrite: false }), 0, .03, 0, g));
+    flat(add(new THREE.CircleGeometry(4.2, 36), new THREE.MeshBasicMaterial({ color: new THREE.Color(p.renk[0]), transparent: true, opacity: .14, blending: THREE.AdditiveBlending, depthWrite: false }), 0, .15, 0, g));
     const lab = label(p.kisa, String(p.yil), p.renk[0] === '#1f3f8f' ? '#7fb0ff' : p.renk[0], 1.8); lab.position.set(x, 9.6, z);
     UMB.push({ g, can, x, z, wob: 0, act: 0 });
     OB.push({ x, z, r: .5, umb: UMB.length - 1 });
@@ -513,7 +513,7 @@ function buildCar() {
   });
   const spot = new THREE.SpotLight(0xfff1c9, 2.4, 30, .55, .6, 1.4); spot.position.set(0, 1.1, 1.5); carG.add(spot);
   const tgt = new THREE.Object3D(); tgt.position.set(0, 0, 10); carG.add(tgt); spot.target = tgt;
-  const sh = flat(add(new THREE.CircleGeometry(1.6, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .38, depthWrite: false }), 0, .03, 0, carG)); sh.scale.y = 1.3;
+  const sh = flat(add(new THREE.CircleGeometry(1.6, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .38, depthWrite: false }), 0, .2, 0, carG)); sh.scale.y = 1.3;
 }
 
 const RAIN_N = reduce ? 500 : (coarse ? 1100 : 1800), RB = 26, RH = 26;
@@ -524,7 +524,7 @@ function buildRain() {
   scene.add(new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0x9fc3e6, transparent: true, opacity: .5 })));
   const rg = new THREE.RingGeometry(.1, .17, 16);
   for (let i = 0; i < 46; i++) {
-    const m = flat(add(rg, new THREE.MeshBasicMaterial({ color: 0xbcd8f5, transparent: true, opacity: 0, depthWrite: false }), 0, .04, 0));
+    const m = flat(add(rg, new THREE.MeshBasicMaterial({ color: 0xbcd8f5, transparent: true, opacity: 0, depthWrite: false }), 0, .17, 0));
     m.userData.life = 1; ripples.push(m);
   }
 }
@@ -802,7 +802,7 @@ function update(dt, t) {
     S.x += Math.sin(S.h) * S.v * dt; S.z += Math.cos(S.h) * S.v * dt;
     collide();
   }
-  carG.position.set(S.x, 0, S.z); carG.rotation.y = S.h;
+  carG.position.set(S.x, .06, S.z); carG.rotation.y = S.h;
   const acc = (S.v - accelPrev) / Math.max(dt, 1e-3); accelPrev = S.v;
   shell.rotation.z += (-S.steer * S.v * .014 - shell.rotation.z) * Math.min(1, dt * 6);
   shell.rotation.x += (-acc * .006 - shell.rotation.x) * Math.min(1, dt * 5);
@@ -861,7 +861,7 @@ function update(dt, t) {
       if (spawn >= 1 || Math.random() < spawn) {
         spawn--; const x = S.x + (Math.random() * 2 - 1) * 18, z = S.z + (Math.random() * 2 - 1) * 14;
         if (underUmb(x, z)) continue;
-        r.position.set(x, .04, z); r.userData.life = 0;
+        r.position.set(x, .17, z); r.userData.life = 0;
       } else continue;
     }
     r.userData.life += dt * 1.8;
